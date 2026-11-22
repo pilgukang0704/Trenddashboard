@@ -1,0 +1,73 @@
+# 2026-11-09 최신화 라운드 진행
+- 작성: codex, 2026-11-09 KST
+- 상태: IN_PROGRESS
+- 이전 파일: 01_claude_prompt.md
+
+- 시작 전 fresh status: collector 11/8 DONE·50/50·alive=false, finish queue 비어 있음, 열린 page/Detail/legacy transaction 없음. 직전 배포 4713269·LIVE_BYTES_PASS·round 동기화 완료 보고를 확인했다. 완료한 11/8 배포·sync를 반복하지 않는다.
+- Attributes 05 수정·게시물 단위 수치/클릭 검증 PASS. 결과는 `handoff/2026-11-09_attribute-breakdown/06_codex_report.md`. 이번 라운드 릴리스에 포함한다.
+- 빈 디자인 보류 이미지는 다시 열지 않는다. b1·b2·b3 커밋 355장의 공개 일치 검증은 push 전 보고에서 한다.
+
+- 최종 상태 STOP: `collect-round --round 2026-11-09`가 직전 라운드 READY·계정·live 증거와 일치하는 릴리스 커밋을 찾지 못해 종료 코드 1로 거부됨. 재실행·우회 없음. 자세한 내용은 `03_codex_stop.md`.
+
+- 사용자 최신 지시(2026-11-09): UI를 먼저 마치고 라운드는 재부팅 후 시작. UI 07 작업은 `handoff/2026-11-09_attribute-breakdown/08_codex_report.md`로 DONE. 04의 증빙 복사·문서/메시지/테스트 수정·재시작은 아직 미실행이다. 현재 재부팅 후 재개 대기이며, `docs/REBOOT_HANDOFF.md`에 포인터를 남겼다.
+
+- 사용자 “09까지만 하고 재부팅” 지시에 따라 모바일 Categories 수정도 `handoff/2026-11-09_attribute-breakdown/10_codex_report.md`로 DONE. 19개 테스트·validator PASS, 캡처 5장 및 미리보기 갱신 완료. 여기서 중지하며 라운드 04 작업은 여전히 미실행·재부팅 후 재개 대기다.
+
+- 사용자 재부팅 완료·재개 지시 후 04 실행: 11/08 live 증빙을 지정 경로로 바이트 그대로 복사하고 원본/사본 SHA-256 일치 확인. 원본 보존. Release 출력 경로·가드 STOP 검색 경로/확인 파일 수 문구 보강(판정 로직 불변), 다른 경로 증빙 거부 테스트 1개 추가. round/metrics 테스트 9개 PASS.
+- 재개 fresh status: collector 11/08 DONE·50/50·alive=false, finish queue·열린 page/Detail/legacy 모두 없음. collect-round --round 2026-11-09를 1회 실행해 STARTED(50계정) 확인. 최신 UI는 기존 3개 탭+콘텐츠 필터 요약의 Attributes 영역이며 그 완료 상태를 이번 릴리스에 포함한다.
+- daisybyy p0001_261109_083137: 11자산(직접 6·carousel skip 5), Base+Detail 게시물별 저장·JSON 검사 PASS, finish-queue QUEUED. next=wait.
+- zi.fan_ p0001_261109_084255: 9자산(직접 5·carousel skip 4), Base+Detail 저장. 가디건(Outer) 길이 5개 누락을 전부 보완해 JSON PASS·finish-queue QUEUED. next=wait.
+- daisybyy p0001_261109_083137 및 zi.fan_ p0001_261109_084255: 마무리 큐 종료·열린/halted 없음 확인, zi.fan_ finish finished/error=null. 다음 수집 결과는 wait로 대기 중.
+- daisybyy p0001_261109_083137 11자산 및 zi.fan_ p0001_261109_084255 9자산: 큐 작업별 finished/error=null 확인, Base·S3·Detail COMMITTED.
+- sora_pppp p0001_261109_090723: 33자산(직접 10·carousel skip 23), 2게시물별 Base+Detail 저장. 디자인 유지 후 가방 1·부츠 2의 미커밋 Base 키를 정규 경로로 수정, 검사 PASS·finish-queue QUEUED. next=wait.
+- blossomh_ p0001_261109_091658: 20자산(직접 5·carousel skip 15), Base+Detail 저장·JSON PASS·finish-queue QUEUED. next=wait.
+- wangsubim p0001_261109_093213: 16자산(직접 5·carousel skip 11), Base+Detail 저장·JSON PASS·finish-queue QUEUED. next=wait.
+- _s_hj p0001_261109_093704: 11자산(직접 5·carousel skip 6), Base+Detail 저장·JSON PASS·finish-queue QUEUED(앞선 wangsubim 처리 중). next=wait.
+- hyoiimm p0001_261109_094427: 14자산(직접 5·carousel skip 9), Base+Detail 저장·JSON PASS·finish-queue QUEUED. 실제 착용과 제품 진열/손으로 든 부츠를 분리. next=wait.
+- yulriee p0001_261109_095808: 11자산(직접 6·carousel skip 5), 2게시물별 Base+Detail 저장·JSON PASS·finish-queue QUEUED. next=wait.
+- sora_pppp p0001_261109_090723: 33자산, Base·S3·Detail COMMITTED(finished/error=null 확인).
+- blossomh_ p0001_261109_091658: 20자산, Base·S3·Detail COMMITTED(finished/error=null 확인).
+- wangsubim p0001_261109_093213: 16자산, Base·S3·Detail COMMITTED(finished/error=null 확인).
+- _s_hj p0001_261109_093704: 11자산, Base·S3·Detail COMMITTED(finished/error=null 확인).
+- hyoiimm p0001_261109_094427: 14자산, Base·S3·Detail COMMITTED(finished/error=null 확인).
+- yulriee p0001_261109_095808: 11자산, Base·S3·Detail COMMITTED(finished/error=null 확인).
+- bbird.silver p0001_261109_100653: 16자산(직접 5·carousel skip 11), Base+Detail 저장·JSON PASS·finish-queue QUEUED. next=wait.
+- ofsobe p0001_261109_103037: 16자산(직접 5·carousel skip 11), Base+Detail 저장. 디자인·소재 유지하며 미커밋 Base 경로 4개 수정(지퍼재킷 JP, pajama_pants PT 3), 검사 PASS·finish-queue QUEUED. next=wait.
+- surfinyou p0001_261109_103526: 13자산(직접 6·carousel skip 7), 2게시물별 Base+Detail 저장·JSON PASS·finish-queue QUEUED. next=wait.
+- tiissue p0001_261109_105049: 14자산(직접 5·carousel skip 9), Base+Detail 저장·JSON PASS·finish-queue QUEUED. next=wait.
+- bbird.silver 16장(직접 5), ofsobe 16장(직접 5), surfinyou 13장(직접 6), tiissue 14장(직접 5): finish queue finished, error null 확인, Base/S3/Detail COMMITTED.
+- avecqmour p0001_261109_105943: 29장(직접 검토 10장, limit 19장), finish queue finished/error null, Base/S3/Detail COMMITTED.
+- 2ppi p0001_261109_110430: 직접 검토 5장 저장, Base/S3/Detail COMMITTED(queue finished/error null 확인). bemyoung p0001_261109_110926 직접 5장 QUEUED, 후속 처리 중.
+- bemyoung p0001_261109_110926(직접 5장), kkyeongeun_ p0001_261109_111709(19장/직접 10장): queue finished/error null 확인, Base/S3/Detail COMMITTED. 1yeah_silver 35장/직접 10장은 신뢰도 재검토 저장 후 QUEUED.
+- 1017kk p0001_261109_113153: 13장/직접 6장 QUEUED. goxnniee p0001_261109_113903: 11장/직접 5장(패션 없음 1장) QUEUED. next wait에 따라 후속 처리 대기.
+- wait 반환: 33/50계정 수집 완료, 현재 misochu, collector alive/error null, finish queue 비어 있음/중단 없음. 다음 wait 재실행.
+- 1yeah_silver p0001_261109_112416(35장/직접 10장), 1017kk p0001_261109_113153(13장/직접 6장), goxnniee p0001_261109_113903(11장/직접 5장): queue finished/error null 확인, Base/S3/Detail COMMITTED.
+- misochu p0001_261109_115839: 38장/직접 11장(패션 없음 2장) 저장·검사 PASS, QUEUED. next leerian__ base-prepare --all.
+- misochu p0001_261109_115839: queue finished/error null 확인, Base/S3/Detail COMMITTED. leerian__ 첫 게시물 5장 Base+Detail 저장 완료.
+- leerian__ p0001_261109_120427: 24장/직접 10장 검사 PASS·QUEUED. ahspirin p0001_261109_121156: 1장 검사 PASS·QUEUED. next cha_e_0 base-prepare --all.
+- leerian__ p0001_261109_120427(24장/직접 10장), ahspirin p0001_261109_121156(1장): queue finished/error null 확인, Base/S3/Detail COMMITTED.
+- cha_e_0 p0001_261109_121743: 9장/직접 5장 검사 PASS·QUEUED(플랫폼 메리제인 CHUNKY 경로 적용). j876my p0001_261109_122505: 21장/직접 10장 검사 PASS·QUEUED. next wait 실행.
+- wait 반환: 수집 40/50계정, 현재 noa.kkk, collector alive/error null. xgyeon p0001_261109_124303 1장 검사 PASS·QUEUED, next wait 실행.
+- cha_e_0 p0001_261109_121743 9장(직접 검토 5/제외 4), j876my p0001_261109_122505 21장(직접 검토 10/제외 11) COMMITTED 확인.
+- noa.kkk p0001_261109_125135 17장(직접 검토 6/제외 11) Base+Detail 저장·검사 PASS·QUEUED. next wait 실행.
+- wait 반환: 수집 42/50계정, 현재 eun31_ch, collector alive/error null. xgyeon 종료 후 noa.kkk 커밋 진행, next base-prepare --all.
+- mlnhe p0001_261109_125859 1장 직접 검토(인물·착용 패션 없음), 검사 PASS·QUEUED. next wait.
+- xgyeon p0001_261109_124303 1장, noa.kkk p0001_261109_125135 17장 COMMITTED 확인. 수집 43/50계정(error null), eun31_ch 20장(검토 5/제외 15) 준비 완료.
+- eun31_ch p0001_261109_130715 20장(직접 검토 5/제외 15), 팔토시 Base 경로·스커트 가림 근거 수정 후 PASS·QUEUED. next wait.
+- mlnhe p0001_261109_125859 1장 COMMITTED 확인. 수집 44/50계정(error null), jisoo39 35장(검토 16/제외 19) 준비·첫 게시물 5장 판정 저장.
+- jisoo39 p0001_261109_131357 35장(직접 검토 16/제외 19) 전부 Base+Detail 저장, 용어·분류 경로 오류 전체 수정 후 PASS·QUEUED. next hoiinni base-prepare --all.
+- eun31_ch p0001_261109_130715 20장 COMMITTED 확인. 저장 잠금 정상 해제 후 hoiinni 10장(검토 5/제외 5), bywonyy 30장(검토 10/제외 20) 준비 완료. next hoiinni 판정.
+- hoiinni p0001_261109_132233 10장(직접 검토 5/제외 5), 힙색·트레일화 canonical Base 경로 수정 후 PASS·QUEUED. next bywonyy 10장 판정.
+- jisoo39 p0001_261109_131357 35장 COMMITTED 확인. bywonyy 첫 게시물 5장 Base+Detail 판정 저장.
+- bywonyy p0001_261109_133034 30장(직접 검토 10/제외 20), 코트 스니커 canonical 경로 LINER 수정 후 PASS·QUEUED. next wait.
+- 릴리스 대조 범위 읽기 확인: 고정 b1/b2/b3 범위의 COMMITTED 패키지·base_task 상태에서 재판정 145/166/44장=355장 확인. 보류 이미지는 열거나 재판정하지 않음. 공개본 대조는 라운드 종료 후 실행 예정.
+- hoiinni p0001_261109_132233 10장 COMMITTED 확인. jungha.0 21장(검토 6/제외 15), ririri.xx 13장(검토 5/제외 8) 준비 완료. next jungha.0 판정.
+- jungha.0 p0001_261109_134016 21장(직접 검토 6/제외 15), 하렘 팬츠 canonical Base WP 수정 후 PASS·QUEUED. next ririri.xx 5장 판정.
+- bywonyy p0001_261109_133034 30장 COMMITTED 확인. ririri.xx p0001_261109_134736 13장(직접 검토 5/제외 8), 휴대 방식 용어 수정 후 PASS·QUEUED. next wait.
+- jungha.0 p0001_261109_134016 21장 COMMITTED 확인. 수집 49/50계정·현재 yerorii·error null. _kimyeji 15장(검토 5/제외 10) 준비 완료.
+- _kimyeji p0001_261109_135721 15장(직접 검토 5/제외 10) Base+Detail 저장·검사 PASS·QUEUED. next wait.
+- ririri.xx p0001_261109_134736 13장, _kimyeji p0001_261109_135721 15장 COMMITTED 확인. fresh status: 수집 DONE 50/50, 열린 Base/Detail/legacy 없음, 큐 비어 있음. next 2026-11-09 전 계정 1회 릴리스.
+- 라운드 50/50 수집·34페이지 라벨 완료. 공개 빌드/일반 validator·UI 19개 테스트 PASS. 필수 355장 대조에서 Detail 355장 일치, Base 274장 불일치(b1 125/b2 131/b3 18): 과거 direct-review overlay가 생산 Base를 덮는 생성 경로 확인. 실제 릴리스 대조 실패로 05_codex_stop.md 작성, commit/push·live verify·Snowflake 없이 STOP.
+- 06 승인 수정 완료: 운영 Base 우선순위·integrity replay 검증 보존, 36개 테스트 및 공개 validator PASS. 공개 전체 40,704장 Base/Detail 불일치 0, 현재 live 대비 기존 Base 2,814장 변경(빈 디자인 범위 473/그 밖 2,341), +52게시물/+583자산·삭제 0. 07_codex_report.md APPROVAL_NEEDED 작성, commit/push·live verify·Snowflake 미실행.
+- 07 사용자 승인 후 공개 validator PASS, 11/09 커밋 c4a8a51 push 완료·원격 main 일치·clean. Pages build 성공, deploy syncing_files 10분 timeout·취소로 STOP. 현재 live 이전 3,941게시물/40,121자산, live verify 증빙 없음·Snowflake 0회. 08_codex_report.md에 실제 실패·재개 지점 기록.
+- 사용자 Pages 재실행 성공 후 c4a8a51 live verify LIVE_BYTES_PASS(지정 refresh_20261109_live.json, index+JSON 12개). 11/09 round sync 1회 SYNCED: POST upsert 4,194/delete 0/총 4,194, ITEM upsert 167,648/delete 1,564/총 167,648, METRICS_HISTORY 2회 이상 340게시물. fresh idle 확인, 09_codex_report.md DONE. 라운드 공개·동기화 완료, 반복 없음.
